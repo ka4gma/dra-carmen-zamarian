@@ -143,9 +143,8 @@ em { font-style: italic; color: var(--accent-strong); }
 .btn:hover { background: var(--accent-strong); transform: translateY(-1px); }
 .btn .tag { color: var(--on-accent); }
 .btn-small { min-height: 2.5rem; padding: .6rem 1.1rem; font-size: .8125rem; box-shadow: none; }
-.link-arrow { display: inline-flex; align-items: center; gap: .6rem; font-weight: 600; font-size: .9375rem; text-decoration: none; color: var(--accent-strong); }
-.link-arrow::after { content: ""; width: 1.75rem; height: 1px; background: currentColor; transition: width .3s var(--ease); }
-.link-arrow:hover::after { width: 2.75rem; }
+.link-arrow { display: inline-flex; align-items: center; gap: .6rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; font-weight: 600; font-size: .9375rem; text-decoration: none; color: var(--accent-strong); }
+
 
 /* Placeholder de foto */
 .placeholder {
