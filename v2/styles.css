@@ -257,3 +257,9 @@ details[open] .pm::after { rotate: 0deg; }
 .faq > * { max-width: none; }
 .faq-head, .faq-list { max-width: 52rem; }
 .faq-head, .faq-list { margin-inline: 0; }
+
+/* Fotos ilustrativas (banco de imagens, só na prévia) */
+.photo { position: relative; margin: 0; overflow: hidden; background: var(--grafite-800); }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-photo img { object-position: 50% 20%; }
+.photo-tag { position: absolute; left: var(--s2); bottom: var(--s2); margin: 0; color: var(--creme-100, #f3ede4); background: rgb(15 14 13 / .72); border-color: rgb(243 237 228 / .5); }
