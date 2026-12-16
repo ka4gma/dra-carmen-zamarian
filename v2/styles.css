@@ -281,3 +281,30 @@ details[open] .pm::after { rotate: 0deg; }
   .hero-photo { position: absolute; inset: 0 0 0 auto; width: 52%; min-height: 0; margin: 0; }
   .hero-photo img { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 30%), linear-gradient(to top, transparent 0, #000 24%, #000 88%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 30%), linear-gradient(to top, transparent 0, #000 24%, #000 88%, transparent 100%); }
 }
+/* Hero v3: meio corpo, figura proporcional, ambiente quente e traços curvos (ref. LP Fábio Pacheco) */
+@media (min-width: 901px) {
+  .hero { min-height: 44rem; }
+  .hero::before { content: ""; z-index: -2; inset: 0 0 0 40%; right: 0; top: 0; font: inherit; opacity: 1;
+    background:
+      radial-gradient(38% 55% at 62% 30%, rgb(196 150 92 / .22), transparent 70%),
+      radial-gradient(30% 40% at 92% 10%, rgb(212 176 122 / .14), transparent 70%),
+      linear-gradient(to right, var(--grafite-950), transparent 30%); }
+  .hero::after { content: ""; position: absolute; z-index: -1; inset: -10% -6% 0 46%; pointer-events: none; opacity: .5;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600' fill='none' stroke='%23d4b07a' stroke-linecap='round'%3E%3Cpath d='M560 20C420 90 330 230 360 400s170 210 230 150' stroke-width='22' stroke-opacity='.35'/%3E%3Cpath d='M120 60c140 10 260 90 300 220' stroke-width='6' stroke-opacity='.4'/%3E%3C/svg%3E") no-repeat right top / contain; }
+  .hero-photo { inset: 0 var(--edge) 0 auto; width: auto; aspect-ratio: 1100 / 1649; height: 100%; }
+  .hero-photo img { object-fit: cover; object-position: 50% 10%;
+    -webkit-mask-image: radial-gradient(70% 62% at 50% 38%, #000 55%, transparent 100%); mask-image: radial-gradient(70% 62% at 50% 38%, #000 55%, transparent 100%); -webkit-mask-composite: source-over; mask-composite: add; }
+  .hero-photo .photo-tag { right: 0; }
+}
+/* Hero v4: figura recortada (sem retângulo), base dissolvida */
+@media (min-width: 901px) {
+  .hero-photo { aspect-ratio: 800 / 1199; background: none; }
+  .hero-photo img { object-fit: contain; object-position: 50% 100%; -webkit-mask-image: linear-gradient(to top, transparent 0, #000 22%); mask-image: linear-gradient(to top, transparent 0, #000 22%); }
+}
+@media (max-width: 900px) {
+  .hero-photo { background: radial-gradient(60% 50% at 50% 35%, rgb(196 150 92 / .22), transparent 70%); }
+  .hero-photo img { object-fit: contain; object-position: 50% 100%; }
+}
+@media (min-width: 901px) {
+  .hero-photo img { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%), linear-gradient(to top, transparent 0, #000 22%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 14%), linear-gradient(to top, transparent 0, #000 22%); mask-composite: intersect; }
+}
