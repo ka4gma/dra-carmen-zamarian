@@ -71,3 +71,9 @@ function select(i) {
   stageEl.textContent = `Norwood ${s.n}`;
   textEl.textContent = `${s.text} Envie seu resultado e agende uma avaliação para entender a causa e as opções para o seu caso.`;
 }
+
+// Formulário de estudo: envio desativado
+document.querySelector('.contact-card')?.addEventListener('submit', e => {
+  e.preventDefault();
+  e.currentTarget.querySelector('.form-msg').textContent = 'Prévia de estudo: o envio está desativado. Nada foi enviado.';
+});
