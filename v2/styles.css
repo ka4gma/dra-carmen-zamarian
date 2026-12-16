@@ -452,3 +452,11 @@ details[open] .pm::after { rotate: 0deg; }
 .f-brand small { display: block; font-size: .625rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .f-note { grid-column: 1 / -1; padding-top: var(--s3); border-top: 1px solid var(--line); font-size: .75rem; }
 @media (max-width: 900px) { .site-footer { grid-template-columns: 1fr 1fr; } .f-brand { grid-column: 1 / -1; } }
+
+/* Casos com montagem ilustrativa */
+.case-ph.photo { aspect-ratio: 800 / 1004; border-radius: 10px; }
+.case-ph.photo::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; translate: 0 -50%; background: var(--surface); }
+.res-note { margin-top: var(--s1); color: var(--muted); }
+/* Selo do Sobre legível sobre a foto */
+.about-collage .photo-tag { z-index: 3; background: rgb(15 14 13 / .85); color: var(--creme-100); }
+.cases h3 { padding: 0; }
