@@ -308,3 +308,11 @@ details[open] .pm::after { rotate: 0deg; }
 @media (min-width: 901px) {
   .hero-photo img { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%), linear-gradient(to top, transparent 0, #000 22%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 14%), linear-gradient(to top, transparent 0, #000 22%); mask-composite: intersect; }
 }
+/* Hero v5: consultório desfocado atrás da figura */
+@media (min-width: 901px) {
+  .hero::before { background:
+      linear-gradient(to right, var(--grafite-950) 0, transparent 35%),
+      linear-gradient(to top, var(--grafite-950) 0, transparent 30%),
+      radial-gradient(38% 55% at 62% 30%, rgb(196 150 92 / .18), transparent 70%),
+      url("../assets/img/hero-ambiente.webp") center / cover no-repeat; }
+}
