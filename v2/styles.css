@@ -460,3 +460,33 @@ details[open] .pm::after { rotate: 0deg; }
 /* Selo do Sobre legível sobre a foto */
 .about-collage .photo-tag { z-index: 3; background: rgb(15 14 13 / .85); color: var(--creme-100); }
 .cases h3 { padding: 0; }
+
+/* ===== Ajustes de fidelidade à ref ===== */
+/* 1–2. Abertura: consultório na largura toda, traço caligráfico grosso, figura maior */
+@media (min-width: 901px) {
+  .hero { min-height: 48rem; }
+  .hero::before { inset: 0; background:
+      linear-gradient(to right, var(--grafite-950) 0, rgb(15 14 13 / .92) 32%, rgb(15 14 13 / .35) 60%, rgb(15 14 13 / .15) 100%),
+      linear-gradient(to top, var(--grafite-950) 0, transparent 28%),
+      radial-gradient(40% 55% at 68% 32%, rgb(196 150 92 / .2), transparent 70%),
+      url("../assets/img/hero-ambiente.webp") center / cover no-repeat; }
+  .hero::after { inset: -6% -4% -8% 38%; opacity: .55; background: url("../assets/img/swash.svg") no-repeat right center / contain; mix-blend-mode: screen; }
+  .hero-photo { inset: auto calc(var(--edge) - 2rem) 0 auto; height: 104%; }
+}
+@media (max-width: 900px) {
+  .hero::after { content: ""; position: absolute; z-index: -1; inset: 0 -20% auto 10%; height: 30rem; opacity: .4; pointer-events: none; background: url("../assets/img/swash.svg") no-repeat right top / contain; mix-blend-mode: screen; }
+}
+/* 3. Empatia: foto dissolvida no creme do card */
+.empathy-photo { background: none; }
+.empathy-photo img { -webkit-mask-image: linear-gradient(to right, #000 55%, transparent 100%); mask-image: linear-gradient(to right, #000 55%, transparent 100%); filter: sepia(.25) saturate(.8) brightness(1.04); }
+.empathy-card { background: radial-gradient(60% 80% at 20% 50%, #f7f1e8, var(--light-bg) 70%); }
+@media (max-width: 900px) { .empathy-photo img { -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%); mask-image: linear-gradient(to bottom, #000 60%, transparent 100%); } }
+/* 4. Etapas: P&B escuro, contraste alto, cantos escurecidos */
+.step-ph img { filter: grayscale(1) contrast(1.28) brightness(.62); }
+.step:hover .step-ph img { filter: grayscale(.7) contrast(1.2) brightness(.75); }
+.step-ph::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 55% 35%, transparent 40%, rgb(0 0 0 / .65) 100%); }
+/* 6. Mesma grade de cor em todas as fotos coloridas */
+.photo:not(.step-ph) img, .case-ph img, .about-collage .col-figure { filter: sepia(.18) saturate(.82) contrast(1.04); }
+.empathy-photo img { filter: sepia(.25) saturate(.8) brightness(1.04); }
+/* 7. Brilho quente de canto no mito ou verdade */
+.faq { background: radial-gradient(45% 60% at 100% 0, rgb(212 176 122 / .09), transparent 70%), var(--bg); }

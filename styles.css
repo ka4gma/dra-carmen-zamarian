@@ -562,3 +562,29 @@ summary:hover .chev { background: var(--linho-200); }
   .step-ph .photo-tag { left: auto; right: var(--s2); top: var(--s2); bottom: auto; }
 }
 .cases h3 { padding: 0; }
+
+/* ===== Ajustes de fidelidade à ref (espelhado) ===== */
+@media (min-width: 901px) {
+  .hero { min-height: min(92vh, 54rem); }
+  .hero::before { inset: 0; background:
+      linear-gradient(to left, var(--bg) 0, rgb(20 14 11 / .92) 34%, rgb(20 14 11 / .35) 60%, rgb(20 14 11 / .15) 100%),
+      linear-gradient(to top, var(--bg) 0, transparent 28%),
+      radial-gradient(40% 55% at 32% 32%, rgb(201 154 107 / .2), transparent 70%),
+      url("assets/img/hero-ambiente.webp") center / cover no-repeat; }
+  .hero::after { inset: -6% 38% -8% -4%; opacity: .55; background: url("assets/img/swash.svg") no-repeat left center / contain; transform: scaleX(-1); mix-blend-mode: screen; }
+  .hero-photo img { max-height: none; height: 104%; margin-bottom: 0; }
+  .hero-photo { align-self: stretch; overflow: visible; }
+}
+@media (max-width: 900px) {
+  .hero::after { display: block; inset: 0 10% auto -20%; height: 30rem; opacity: .4; background: url("assets/img/swash.svg") no-repeat left top / contain; transform: scaleX(-1); mix-blend-mode: screen; }
+}
+.empathy-photo { background: none; }
+.empathy-photo img { -webkit-mask-image: linear-gradient(to right, #000 55%, transparent 100%); mask-image: linear-gradient(to right, #000 55%, transparent 100%); filter: sepia(.25) saturate(.8) brightness(1.04); }
+.empathy-card { background: radial-gradient(60% 80% at 20% 50%, #f8f1e7, var(--light-bg) 70%); }
+@media (max-width: 900px) { .empathy-photo img { -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%); mask-image: linear-gradient(to bottom, #000 60%, transparent 100%); } }
+.step-ph img { filter: grayscale(1) contrast(1.28) brightness(.62); }
+.step:hover .step-ph img { filter: grayscale(.7) contrast(1.2) brightness(.75); }
+.step-ph::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 55% 35%, transparent 40%, rgb(0 0 0 / .65) 100%); }
+.case-ph img, .about-collage .col-figure, .ig-chip img { filter: sepia(.18) saturate(.82) contrast(1.04); }
+.myths { background: radial-gradient(45% 60% at 100% 0, rgb(201 154 107 / .16), transparent 70%), var(--light-bg, #f3ebe1); }
+@media (max-width: 900px) { .hero::after { opacity: .22; } }
