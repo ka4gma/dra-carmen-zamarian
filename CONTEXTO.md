@@ -10,7 +10,7 @@
 - Botões nas duas: arredondados, sem relevo; rótulo rola no hover (da Dobra).
 
 ## Fase atual
-Fase 2→4: direção aprovada, prévia v0 construída. Não publicada.
+**APROVADO pelo usuário em 2026-12-19.** v2 (`/v2/`) é a definitiva, publicada no GitHub Pages, com motion completo (preloader CZ, reveals, FAQ, form, Sobre). Paleta v2 final: grafite, creme e dourado #dcb662. Doc na biblioteca: `designer zika/90 - Projetos/Dra Carmen Zamarian`.
 
 ## Direção aprovada
 "B com o visual da ref": conteúdo "Ciência Sem Mito" (títulos-pergunta, quando procurar, mito ou verdade, teste da hairline Norwood) sobre visual editorial escuro quente.
