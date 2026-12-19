@@ -606,3 +606,4 @@ p, li, dd, dt, label, small, .fine, .case-desc, .review p { text-wrap: pretty; }
 }
 @media (max-width: 900px) { .hero::after { opacity: .28; background-image: url("assets/img/swash-luz.svg"); } }
 .process, .hairline, .contact, .reviews { border-top: 0; }
+@media (min-width: 901px) { .hero-photo img { filter: none; } .hero::after { inset: -6% 30% 40% 30%; opacity: .22; } }

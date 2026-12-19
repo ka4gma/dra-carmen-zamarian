@@ -512,3 +512,8 @@ p, li, dd, dt, label, small, .fine, .case-desc, .review p { text-wrap: pretty; }
 /* Seções escuras contínuas, sem fio divisório */
 .process, .hairline, .contact, .reviews { border-top: 0; }
 .hero-photo img { filter: none; }
+/* Rosto limpo: sem filtro, sem traço sobre a figura, só a base dissolvida */
+@media (min-width: 901px) {
+  .hero-photo img { filter: none; -webkit-mask-image: linear-gradient(to top, transparent 0, #000 30%); mask-image: linear-gradient(to top, transparent 0, #000 30%); }
+  .hero::after { inset: -6% 30% 40% 30%; opacity: .22; }
+}
