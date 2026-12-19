@@ -621,3 +621,12 @@ p, li, dd, dt, label, small, .fine, .case-desc, .review p { text-wrap: pretty; }
   .about-collage .col-figure { left: 5%; height: 86%; }
   .about-collage .col-b { left: 55%; width: 27%; top: 8%; height: 48%; }
 }
+
+/* Sobre mobile: foto vertical visível ao lado do ombro, respiro acima da cabeça, P&B inteira dentro do bloco */
+@media (max-width: 900px) {
+  .about-collage { min-height: 32rem; }
+  .about-collage .col-block { top: 16%; left: 0; width: 44%; height: 68%; }
+  .about-collage .col-a { left: 4%; top: 44%; width: 36%; height: 26%; }
+  .about-collage .col-figure { left: 42%; height: 84%; max-width: 78%; }
+  .about-collage .col-b { left: auto; right: 0; top: 12%; width: 30%; height: 46%; object-position: 30% 40%; }
+}
