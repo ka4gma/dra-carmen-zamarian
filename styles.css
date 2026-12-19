@@ -632,3 +632,11 @@ p, li, dd, dt, label, small, .fine, .case-desc, .review p { text-wrap: pretty; }
 
 /* Foto 4 recortada: figura sobre o consultório, só a base dissolve (como na ref) */
 .hero-photo img[src*="hero-retrato-4-recorte"] { object-fit: contain; object-position: 50% 100%; -webkit-mask-image: linear-gradient(to top, transparent 0, #000 22%); mask-image: linear-gradient(to top, transparent 0, #000 22%); -webkit-mask-composite: source-over; mask-composite: add; filter: drop-shadow(0 30px 60px rgb(0 0 0 / .5)); }
+@media (min-width: 901px) {
+  .hero::before { background:
+      linear-gradient(to left, var(--bg) 0, rgb(20 14 11 / .88) 34%, rgb(20 14 11 / .45) 60%, rgb(20 14 11 / .35) 100%),
+      linear-gradient(to top, var(--bg) 0, var(--bg) 6%, transparent 40%),
+      url("assets/img/hero-ambiente.webp") center / cover no-repeat; filter: saturate(.55); }
+  .hero-photo { background: none; }
+  .hero-photo img[src*="hero-retrato-4-recorte"] { filter: none; -webkit-mask-image: linear-gradient(to top, transparent 0, #000 12%); mask-image: linear-gradient(to top, transparent 0, #000 12%); }
+}
