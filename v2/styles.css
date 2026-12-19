@@ -583,3 +583,9 @@ p, li, dd, dt, label, small, .fine, .case-desc, .review p { text-wrap: pretty; }
   .about-collage .photo-tag { left: var(--s2, 1rem); top: var(--s2, 1rem); bottom: auto; }
   .about-text { padding-top: var(--s4, 2rem); }
 }
+
+/* ===== Paleta: champanhe → dourado (botões e frases em destaque) ===== */
+:root { --accent: #dcb662; --light-accent: #85651c; }
+.btn, .fab { background: linear-gradient(180deg, #f2d58c 0%, #d8ac52 55%, #b98a35 100%); box-shadow: 0 12px 30px -14px rgb(216 172 82 / .7), inset 0 1px 0 rgb(255 255 255 / .45); }
+.cmp-grip { background: linear-gradient(145deg, #f2d58c, #b98a35); }
+.m .hero h1 em { background-image: linear-gradient(100deg, #dcb662 0 40%, #fff1c9 50%, #dcb662 60% 100%); }

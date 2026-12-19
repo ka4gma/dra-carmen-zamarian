@@ -119,3 +119,18 @@
   document.addEventListener('visibilitychange', () => toggle(!document.hidden && hero.getBoundingClientRect().bottom > 0));
   setTimeout(() => cv.classList.add('on'), 900);
 })();
+
+/* Preloader: sobe a cortina quando a página carregou (mín. 1,9 s, máx. 4 s) */
+(() => {
+  const root = document.documentElement;
+  if (!root.classList.contains('pl')) return;
+  const t0 = performance.now();
+  const done = () => {
+    if (root.classList.contains('ready')) return;
+    root.classList.add('ready'); sessionStorage.setItem('pl', '1');
+    setTimeout(() => { document.querySelector('.preloader')?.remove(); root.classList.remove('pl', 'ready'); }, 1100);
+  };
+  const go = () => setTimeout(done, Math.max(0, 1900 - (performance.now() - t0)));
+  if (document.readyState === 'complete') go(); else addEventListener('load', go);
+  setTimeout(done, 4000);
+})();
