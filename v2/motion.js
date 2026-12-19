@@ -194,3 +194,13 @@
     setTimeout(() => { btn.classList.remove('busy'); btn.removeAttribute('aria-busy'); say('Tudo certo. Prévia de estudo: nada foi enviado.', true); }, 1100);
   }, true);
 })();
+
+/* Formulário no celular: observa cada campo; erro rola até o campo com folga do cabeçalho */
+(() => {
+  const f = document.querySelector('.contact-card');
+  if (!f || !document.documentElement.classList.contains('m') || !matchMedia('(max-width: 900px)').matches) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
+  [...f.children].forEach((el) => io.observe(el));
+  f.addEventListener('submit', () => setTimeout(() => f.querySelector('label.bad')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 30));
+  f.querySelectorAll('input, select').forEach((el) => el.addEventListener('focus', () => setTimeout(() => el.closest('label').scrollIntoView({ block: 'center', behavior: 'smooth' }), 300)));
+})();

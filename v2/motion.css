@@ -153,3 +153,12 @@
 @keyframes f-pop { from { opacity: 0; translate: 0 6px; } }
 .form-msg.done { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .contact-card .btn.busy::before { animation-duration: 2s; } }
+/* Formulário no celular: cada campo entra ao chegar na tela, sem zoom do iOS, toque confortável */
+@media (max-width: 900px) {
+  .contact-card input, .contact-card select { font-size: 1rem; min-height: 3rem; }
+  .m .contact-card > * { transition-delay: 0ms; transition-duration: .5s; }
+  .m .contact-card > .in { opacity: 1; translate: 0 0; }
+  .contact-card input:focus, .contact-card select:focus { box-shadow: 0 0 0 3px rgb(220 182 98 / .14); }
+  .m .contact-card label.bad { animation-duration: .36s; }
+  .contact-card label, .contact-card .btn { scroll-margin: 6rem 0 8rem; }
+}
