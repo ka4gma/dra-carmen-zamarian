@@ -604,3 +604,20 @@ p, li, dd, dt, label, small, .fine, .case-desc, .review p { text-wrap: pretty; }
 @media (min-width: 901px) { .about-collage .col-b { object-position: 18% 40%; } .about-collage .col-figure { filter: drop-shadow(14px 0 10px rgb(250 246 239 / .85)); } }
 @media (max-width: 900px) { .about-collage .col-b { object-position: 18% 40%; } .about-collage .col-figure { filter: drop-shadow(10px 0 8px rgb(250 246 239 / .85)); } }
 @media (min-width: 901px) { .about-collage .col-b { object-position: 34% 40%; } }
+/* Sobre: colagem com proporção fixa (não abre vão em telas largas) e foto cirúrgica atrás do ombro, como na ref */
+@media (min-width: 901px) {
+  .about { grid-template-columns: minmax(0, 52rem) 1fr; }
+  .about-collage { min-height: 0; aspect-ratio: 5 / 6; align-self: end; }
+  .about-collage .col-block { top: 12%; width: 42%; height: 80%; }
+  .about-collage .col-a { top: 40%; width: 36%; height: 30%; }
+  .about-collage .col-figure { left: 10%; height: 96%; max-width: none; }
+  .about-collage .col-b { left: 58%; right: auto; top: 10%; width: 24%; height: 46%; object-position: 40% 30%; }
+  .about-text { align-self: center; }
+}
+@media (max-width: 900px) { .about-collage .col-b { object-position: 40% 30%; } }
+@media (min-width: 901px) {
+  .about { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .about-collage { width: 100%; max-width: 52rem; justify-self: start; }
+  .about-collage .col-figure { left: 5%; height: 86%; }
+  .about-collage .col-b { left: 55%; width: 27%; top: 8%; height: 48%; }
+}
