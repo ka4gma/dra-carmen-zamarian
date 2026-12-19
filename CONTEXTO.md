@@ -6,7 +6,7 @@
 
 ## Versões
 - v1 (editorial escuro cacau/caramelo) removida do repositório em 2026-12-19; continua no histórico do git.
-- v2 (agora na raiz `/`; `/v2/` redireciona): LP no modelo da ref Dr. Fábio Pacheco (grafite/creme/champanhe, Instrument Serif itálico). Design system em `docs/DESIGN-SYSTEM-v2.md`. Conceito "A Linha" descartado pelo usuário.
+- v2 (agora na raiz `/`; `/v2/` redireciona): LP no modelo da ref Dr. Fábio Pacheco (grafite/creme/champanhe, Newsreader itálico). Design system em `docs/DESIGN-SYSTEM-v2.md`. Conceito "A Linha" descartado pelo usuário.
 - Botões nas duas: arredondados, sem relevo; rótulo rola no hover (da Dobra).
 
 ## Fase atual
