@@ -34,8 +34,11 @@
 
   /* Revelações ao rolar */
   document.querySelectorAll('main h2:not(.sr-only)').forEach((h) => { if (h.closest('.hero')) return; h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim()); words(h, true); h.dataset.t = ''; h.dataset.r = ''; });
-  const stagger = (sel, step) => document.querySelectorAll(sel).forEach((el, k) => { el.dataset.r = ''; el.style.setProperty('--d', k * step); });
-  stagger('.empathy-card', 0);
+  const narrow = matchMedia('(max-width: 900px)').matches;
+  /* No celular as listas ficam empilhadas: cada item dispara sozinho, sem atraso em cascata */
+  const stagger = (sel, step) => document.querySelectorAll(sel).forEach((el, k) => { el.dataset.r = ''; el.style.setProperty('--d', narrow ? 0 : k * step); });
+  if (narrow) { stagger('.empathy-photo', 0); stagger('.empathy-text > *', 0); } else stagger('.empathy-card', 0);
+  if (narrow) document.querySelectorAll('.stages > *, .hairline .stage').forEach((el, k) => { el.dataset.r = ''; el.style.setProperty('--d', (k % 4) * 60); });
   stagger('.signs .sign-list > li, .signs ol > li, .signs ul > li', 90);
   stagger('.step', 90);
   stagger('.cases > li', 100);
@@ -59,7 +62,7 @@
     if (!e.isIntersecting) return;
     e.target.classList.add('in'); io.unobserve(e.target);
     if (e.target === score) count(score.querySelector('.score'));
-  }), { threshold: .18, rootMargin: '0px 0px -8% 0px' });
+  }), { threshold: narrow ? .06 : .18, rootMargin: narrow ? '0px 0px -4% 0px' : '0px 0px -8% 0px' });
   document.querySelectorAll('[data-r]').forEach((el) => io.observe(el));
 
   /* Contagem 0,0 → 5,0 */

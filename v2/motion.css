@@ -102,3 +102,12 @@
   .pl-name span { font-size: 1.3rem; }
 }
 @media (max-width: 900px) { .m .hero::before { animation: none; } }
+/* Mobile: títulos sem cortar descendentes, etapas e colagem mais rápidas */
+@media (max-width: 900px) {
+  .m h2[data-t] .ln { padding-bottom: .16em; margin-bottom: -.08em; }
+  .m h2[data-t] .ln > span { transition-duration: .55s; }
+  .m .step .step-ph { transition-duration: .7s; }
+  .m .about-collage > * { transition-duration: .6s; }
+  .m .about-collage .col-a { transition-delay: .08s; } .m .about-collage .col-b { transition-delay: .16s; } .m .about-collage .col-figure { transition-delay: .24s; }
+  .m .timeline li { transition-duration: .6s; }
+}
