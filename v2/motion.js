@@ -162,3 +162,35 @@
     });
   });
 })();
+
+/* Formulário: campos em sequência, máscara do WhatsApp, validação com tremida e estado de envio */
+(() => {
+  const f = document.querySelector('.contact-card'); if (!f) return;
+  [...f.children].forEach((el, k) => el.style.setProperty('--f', k));
+  const wa = f.querySelector('[name=whats]');
+  wa?.addEventListener('input', () => {
+    const d = wa.value.replace(/\D/g, '').slice(0, 11);
+    wa.value = d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
+  });
+  const valid = (el) => el.name === 'whats' ? el.value.replace(/\D/g, '').length >= 10 : el.value.trim() !== '';
+  const fields = [...f.querySelectorAll('input, select')];
+  fields.forEach((el) => {
+    const lab = el.closest('label');
+    const upd = () => { lab.classList.toggle('ok', valid(el)); if (valid(el)) lab.classList.remove('bad'); };
+    el.addEventListener('input', upd); el.addEventListener('change', upd); el.addEventListener('blur', upd);
+  });
+  f.addEventListener('submit', (e) => {
+    e.preventDefault(); e.stopImmediatePropagation();
+    const msg = f.querySelector('.form-msg'), btn = f.querySelector('button');
+    const bad = fields.filter((el) => !valid(el));
+    fields.forEach((el) => el.closest('label').classList.remove('bad'));
+    const say = (t, done) => { msg.textContent = t; msg.classList.toggle('done', !!done); msg.classList.remove('pop'); void msg.offsetWidth; msg.classList.add('pop'); };
+    if (bad.length) {
+      void f.offsetWidth; bad.forEach((el) => el.closest('label').classList.add('bad'));
+      bad[0].focus(); say(`Falta preencher ${bad.length === 1 ? '1 campo' : bad.length + ' campos'}.`);
+      return;
+    }
+    btn.classList.add('busy'); btn.setAttribute('aria-busy', 'true');
+    setTimeout(() => { btn.classList.remove('busy'); btn.removeAttribute('aria-busy'); say('Tudo certo. Prévia de estudo: nada foi enviado.', true); }, 1100);
+  }, true);
+})();

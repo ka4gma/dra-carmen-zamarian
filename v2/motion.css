@@ -130,3 +130,26 @@
 .m .faq-list details > p { transition: opacity .45s var(--ease) .08s, translate .45s var(--ease) .08s; }
 .m .faq-list details.closing > p, .m .faq-list details.opening > p { opacity: 0; translate: 0 -6px; }
 .m .faq-list details[open]:not(.opening) { background: linear-gradient(180deg, rgb(220 182 98 / .06), transparent 60%), var(--surface); }
+
+/* ---------- Formulário de contato ---------- */
+.m .contact-card > * { opacity: 0; translate: 0 14px; transition: opacity .6s var(--ease), translate .6s var(--ease); transition-delay: calc(var(--f, 0) * 70ms + 150ms); }
+.m .contact-card.in > * { opacity: 1; translate: 0 0; }
+.contact-card label { transition: color .25s; }
+.contact-card label:focus-within { color: var(--accent); }
+.contact-card input, .contact-card select { transition: border-color .25s, box-shadow .3s var(--ease), background-color .25s; }
+.contact-card input:hover, .contact-card select:hover { border-color: color-mix(in oklab, var(--accent) 35%, var(--line)); }
+.contact-card input:focus, .contact-card select:focus { border-color: var(--accent); background-color: rgb(220 182 98 / .05); box-shadow: 0 0 0 4px rgb(220 182 98 / .12); outline: none; }
+.contact-card label.ok { color: var(--text); }
+.contact-card label.ok input, .contact-card label.ok select { border-color: color-mix(in oklab, var(--accent) 55%, var(--line)); }
+.contact-card label.bad input, .contact-card label.bad select { border-color: #d98a6a; box-shadow: 0 0 0 4px rgb(217 138 106 / .12); }
+.contact-card label.bad { color: #e3a58b; }
+.m .contact-card label.bad { animation: f-shake .42s cubic-bezier(.36,.07,.19,.97); }
+@keyframes f-shake { 20%, 60% { translate: -5px 0; } 40%, 80% { translate: 5px 0; } }
+.contact-card .btn.busy { pointer-events: none; color: transparent; }
+.contact-card .btn.busy::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: 1.1rem; height: 1.1rem; margin: -.55rem 0 0 -.55rem; border: 2px solid var(--on-accent); border-right-color: transparent; border-radius: 50%; animation: f-spin .7s linear infinite; }
+@keyframes f-spin { to { rotate: 1turn; } }
+.form-msg { transition: color .3s; }
+.m .form-msg.pop { animation: f-pop .5s var(--ease); }
+@keyframes f-pop { from { opacity: 0; translate: 0 6px; } }
+.form-msg.done { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .contact-card .btn.busy::before { animation-duration: 2s; } }
