@@ -588,3 +588,7 @@ summary:hover .chev { background: var(--linho-200); }
 .case-ph img, .about-collage .col-figure, .ig-chip img { filter: sepia(.18) saturate(.82) contrast(1.04); }
 .myths { background: radial-gradient(45% 60% at 100% 0, rgb(201 154 107 / .16), transparent 70%), var(--light-bg, #f3ebe1); }
 @media (max-width: 900px) { .hero::after { opacity: .22; } }
+
+/* Regra anti-órfãs: nenhuma palavra sozinha na última linha */
+h1, h2, h3, h4, .eyebrow, .kicker, summary, figcaption, blockquote, .case-cap, .btn { text-wrap: balance; }
+p, li, dd, dt, label, small, .fine, .case-desc, .review p { text-wrap: pretty; }

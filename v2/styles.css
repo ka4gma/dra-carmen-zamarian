@@ -490,3 +490,7 @@ details[open] .pm::after { rotate: 0deg; }
 .empathy-photo img { filter: sepia(.25) saturate(.8) brightness(1.04); }
 /* 7. Brilho quente de canto no mito ou verdade */
 .faq { background: radial-gradient(45% 60% at 100% 0, rgb(212 176 122 / .09), transparent 70%), var(--bg); }
+
+/* Regra anti-órfãs: nenhuma palavra sozinha na última linha */
+h1, h2, h3, h4, .eyebrow, .kicker, summary, figcaption, blockquote, .case-cap, .btn { text-wrap: balance; }
+p, li, dd, dt, label, small, .fine, .case-desc, .review p { text-wrap: pretty; }

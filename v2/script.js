@@ -77,3 +77,17 @@ document.querySelector('.contact-card')?.addEventListener('submit', e => {
   e.preventDefault();
   e.currentTarget.querySelector('.form-msg').textContent = 'Prévia de estudo: o envio está desativado. Nada foi enviado.';
 });
+
+/* Regra anti-órfãs: une as duas últimas palavras de cada bloco de texto */
+(() => {
+  const sel = 'h1,h2,h3,h4,p,li,dd,dt,summary,figcaption,blockquote,label,.btn span,.wordmark-sub';
+  document.querySelectorAll(sel).forEach((el) => {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let last = null, n;
+    while ((n = w.nextNode())) if (n.data.trim()) last = n;
+    if (!last) return;
+    const t = last.data.replace(/\s+$/, '');
+    const i = t.lastIndexOf(' ');
+    if (i > 0 && t.slice(i + 1).length < 16) last.data = t.slice(0, i) + '\u00A0' + t.slice(i + 1) + last.data.slice(t.length);
+  });
+})();
