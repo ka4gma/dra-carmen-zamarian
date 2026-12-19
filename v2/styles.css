@@ -591,3 +591,16 @@ p, li, dd, dt, label, small, .fine, .case-desc, .review p { text-wrap: pretty; }
 .m .hero h1 em { background-image: linear-gradient(100deg, #dcb662 0 40%, #fff1c9 50%, #dcb662 60% 100%); }
 /* Monograma reto e opticamente centrado (menu e rodapé) */
 .mono { font-style: normal; letter-spacing: .01em; padding-top: .08em; line-height: 1; }
+/* Sobre: quadros como na ref — bloco preto à esquerda, foto P&B dentro dele, foto vertical colada atrás do ombro */
+@media (min-width: 901px) {
+  .about-collage .col-block { top: 10%; width: 40%; height: 82%; }
+  .about-collage .col-a { top: 36%; width: 40%; height: 30%; }
+  .about-collage .col-b { right: auto; left: 64%; top: 8%; width: 22%; height: 50%; object-position: 30% 50%; }
+  .about-collage .col-figure { left: 8%; }
+}
+@media (max-width: 900px) {
+  .about-collage .col-b { right: auto; left: 64%; width: 26%; }
+}
+@media (min-width: 901px) { .about-collage .col-b { object-position: 18% 40%; } .about-collage .col-figure { filter: drop-shadow(14px 0 10px rgb(250 246 239 / .85)); } }
+@media (max-width: 900px) { .about-collage .col-b { object-position: 18% 40%; } .about-collage .col-figure { filter: drop-shadow(10px 0 8px rgb(250 246 239 / .85)); } }
+@media (min-width: 901px) { .about-collage .col-b { object-position: 34% 40%; } }
