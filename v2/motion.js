@@ -133,7 +133,7 @@
     root.classList.add('ready'); sessionStorage.setItem('pl', '1');
     setTimeout(() => { document.querySelector('.preloader')?.remove(); root.classList.remove('pl', 'ready'); }, 1100);
   };
-  const go = () => setTimeout(done, Math.max(0, 1900 - (performance.now() - t0)));
+  const go = () => setTimeout(done, Math.max(0, 2500 - (performance.now() - t0)));
   if (document.readyState === 'complete') go(); else addEventListener('load', go);
-  setTimeout(done, 4000);
+  setTimeout(done, 4500);
 })();
