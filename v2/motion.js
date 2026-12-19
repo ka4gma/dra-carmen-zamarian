@@ -1,0 +1,121 @@
+/* Motion v2: entrada do hero, revelações ao rolar, contagem, profundidade, luz, poeira e botão magnético.
+   Só roda com html.m (definido no <head> quando não há "reduzir movimento"). */
+(() => {
+  const root = document.documentElement;
+  if (!root.classList.contains('m')) return;
+  const fine = matchMedia('(pointer: fine) and (min-width: 901px)').matches;
+
+  /* Divide um título em palavras (preserva <em> e espaços não separáveis) */
+  const words = (el, wrapLine) => {
+    let i = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((n) => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.data.split(/( +)/).forEach((part) => {
+            if (!part) return;
+            if (/^ +$/.test(part)) { frag.append(' '); return; }
+            const s = document.createElement('span');
+            if (wrapLine) { s.className = 'ln'; const inner = document.createElement('span'); inner.textContent = part; s.append(inner); }
+            else { s.className = 'w'; s.style.setProperty('--i', i); s.textContent = part; }
+            i++; frag.append(s);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) walk(n);
+      });
+    };
+    walk(el);
+  };
+
+  /* Hero */
+  const hero = document.querySelector('.hero');
+  const h1 = hero?.querySelector('h1');
+  if (h1) { h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim()); words(h1, false); }
+
+  /* Revelações ao rolar */
+  document.querySelectorAll('main h2:not(.sr-only)').forEach((h) => { if (h.closest('.hero')) return; h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim()); words(h, true); h.dataset.t = ''; h.dataset.r = ''; });
+  const stagger = (sel, step) => document.querySelectorAll(sel).forEach((el, k) => { el.dataset.r = ''; el.style.setProperty('--d', k * step); });
+  stagger('.empathy-card', 0);
+  stagger('.signs .sign-list > li, .signs ol > li, .signs ul > li', 90);
+  stagger('.step', 90);
+  stagger('.cases > li', 100);
+  stagger('.treat-list li', 80);
+  stagger('.review, .reviews blockquote', 100);
+  stagger('.faq-list details', 70);
+  stagger('.modes > *, .contact-card', 100);
+  document.querySelectorAll('.timeline li').forEach((li, k) => li.style.setProperty('--d', 200 + k * 120));
+  const tl = document.querySelector('.timeline'); if (tl) tl.dataset.r = '';
+  const col = document.querySelector('.about-collage'); if (col) col.dataset.r = '';
+  const score = document.querySelector('.rev-score'); if (score) score.dataset.r = '';
+  if (tl) tl.style.opacity = 1, tl.style.translate = 'none';
+  if (col) col.style.opacity = 1, col.style.translate = 'none';
+  if (score) score.style.opacity = 1, score.style.translate = 'none';
+
+  /* Estrelas uma a uma */
+  const stars = score?.querySelector('.stars');
+  if (stars) { stars.classList.add('stars-anim'); stars.innerHTML = [...stars.textContent.trim()].map((c, k) => `<span style="--d:${k * 120}">${c}</span>`).join(''); }
+
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    if (e.target === score) count(score.querySelector('.score'));
+  }), { threshold: .18, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('[data-r]').forEach((el) => io.observe(el));
+
+  /* Contagem 0,0 → 5,0 */
+  function count(el) {
+    const node = el?.firstChild; if (!node || node.nodeType !== 3) return;
+    const s = performance.now();
+    const run = (n) => { const k = Math.min(1, (n - s) / 1000); node.data = (5 * (1 - Math.pow(1 - k, 3))).toFixed(1).replace('.', ','); if (k < 1) requestAnimationFrame(run); };
+    requestAnimationFrame(run);
+  }
+
+  if (!hero) return;
+
+  /* Profundidade com a rolagem */
+  let ticking = false;
+  const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { const y = Math.min(scrollY, innerHeight); hero.style.setProperty('--sy', y); ticking = false; }); };
+  if (matchMedia('(min-width: 901px)').matches) addEventListener('scroll', onScroll, { passive: true });
+
+  /* Luz e profundidade com o cursor */
+  if (fine) {
+    const light = document.createElement('div'); light.className = 'hero-light'; light.setAttribute('aria-hidden', 'true'); hero.prepend(light);
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      hero.style.setProperty('--mx', x * 100 + '%'); hero.style.setProperty('--my', y * 100 + '%');
+      hero.style.setProperty('--px', (x - .5).toFixed(3)); hero.style.setProperty('--py', (y - .5).toFixed(3));
+    });
+    hero.addEventListener('pointerleave', () => { hero.style.setProperty('--px', 0); hero.style.setProperty('--py', 0); });
+
+    /* Botão magnético */
+    document.querySelectorAll('.hero .btn, .res-cta, .contact-card .btn').forEach((b) => {
+      b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); b.style.setProperty('--bx', ((e.clientX - r.left) / r.width - .5) * 10 + 'px'); b.style.setProperty('--by', ((e.clientY - r.top) / r.height - .5) * 8 + 'px'); });
+      b.addEventListener('pointerleave', () => { b.style.setProperty('--bx', 0); b.style.setProperty('--by', 0); });
+    });
+  }
+
+  /* Poeira dourada (canvas, pausa fora da tela e com a aba oculta) */
+  const cv = document.createElement('canvas'); cv.className = 'hero-dust'; cv.setAttribute('aria-hidden', 'true'); hero.prepend(cv);
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, 2), parts = [], run = false, raf = 0;
+  const size = () => { W = hero.clientWidth; H = hero.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  const spawn = (fresh) => ({ x: Math.random() * W, y: fresh ? Math.random() * H : H + 10, r: .4 + Math.random() * 1.4, v: .12 + Math.random() * .35, a: .15 + Math.random() * .5, t: Math.random() * 6.28, s: .004 + Math.random() * .01 });
+  size(); parts = Array.from({ length: W < 700 ? 28 : 64 }, () => spawn(true));
+  addEventListener('resize', size);
+  const frame = () => {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of parts) {
+      p.y -= p.v; p.t += p.s; p.x += Math.sin(p.t) * .25;
+      if (p.y < -10) Object.assign(p, spawn(false));
+      const tw = .5 + .5 * Math.sin(p.t * 3);
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283);
+      ctx.fillStyle = `rgba(226, 196, 146, ${p.a * tw})`; ctx.fill();
+    }
+    raf = requestAnimationFrame(frame);
+  };
+  const toggle = (on) => { if (on === run) return; run = on; if (on) raf = requestAnimationFrame(frame); else cancelAnimationFrame(raf); };
+  new IntersectionObserver(([e]) => toggle(e.isIntersecting && !document.hidden)).observe(hero);
+  document.addEventListener('visibilitychange', () => toggle(!document.hidden && hero.getBoundingClientRect().bottom > 0));
+  setTimeout(() => cv.classList.add('on'), 900);
+})();

@@ -1,0 +1,71 @@
+/* ===== Motion v2 — matriz aprovada + efeitos do hero =====
+   Tudo condicionado a html.m (sem "reduzir movimento"). Sem html.m, a página fica estática e visível. */
+
+/* ---------- Hero: entrada ---------- */
+.m .hero h1 .w { display: inline-block; opacity: 0; translate: 0 .6em; filter: blur(6px);
+  animation: m-word .9s var(--ease) forwards; animation-delay: calc(.15s + var(--i) * 60ms); }
+@keyframes m-word { to { opacity: 1; translate: 0 0; filter: blur(0); } }
+.m .hero .lead, .m .hero .actions, .m .hero .creds { opacity: 0; translate: 0 16px; animation: m-up .8s var(--ease) forwards; }
+.m .hero .lead { animation-delay: .7s; } .m .hero .actions { animation-delay: .82s; } .m .hero .creds { animation-delay: .94s; }
+@keyframes m-up { to { opacity: 1; translate: 0 0; } }
+.m .hero::before { animation: m-bg 2.2s var(--ease) both; }
+@keyframes m-bg { from { opacity: 0; scale: 1.06; } to { opacity: 1; scale: 1; } }
+.m .hero-photo { animation: m-fig 1.4s var(--ease) .25s both; }
+@keyframes m-fig { from { opacity: 0; translate: 0 24px; } }
+.m .hero::after { animation: m-draw 2.4s cubic-bezier(.65,0,.35,1) .4s both; }
+@keyframes m-draw { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.m .hero .ig-chip { animation: m-up .8s var(--ease) 1.2s both, m-float 6s ease-in-out 2s infinite; }
+@keyframes m-float { 50% { translate: 0 -6px; } }
+
+/* ---------- Hero: efeitos ---------- */
+/* Brilho que percorre o itálico dourado */
+.m .hero h1 em { background: linear-gradient(100deg, var(--accent) 0 40%, #fff3dc 50%, var(--accent) 60% 100%) 120% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: m-shine 1.6s var(--ease) 1.3s both, m-shine 1.6s var(--ease) 7s infinite; }
+.m .hero h1 em .w { background: inherit; -webkit-background-clip: text; background-clip: text; }
+@keyframes m-shine { from { background-position: 120% 0; } to { background-position: -20% 0; } }
+/* Luz que segue o cursor (neutra, sem amarelo) */
+.hero-light { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .6s;
+  background: radial-gradient(28rem 28rem at var(--mx, 70%) var(--my, 40%), rgb(255 250 240 / .07), transparent 70%); }
+.hero:hover .hero-light { opacity: 1; }
+/* Poeira dourada */
+.hero-dust { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.5s; }
+.hero-dust.on { opacity: 1; }
+/* Profundidade: rolagem + cursor */
+.m .hero::before { translate: calc(var(--px, 0) * -8px) calc(var(--sy, 0) * .3px); }
+.m .hero-photo img { translate: calc(var(--px, 0) * 10px) calc(var(--sy, 0) * .12px + var(--py, 0) * 6px); transition: translate .5s var(--ease); }
+/* Botão magnético + brilho */
+.m .btn { position: relative; overflow: hidden; translate: var(--bx, 0) var(--by, 0); transition: translate .4s var(--ease), box-shadow .3s var(--ease), filter .3s; }
+.m .btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .45) 50%, transparent 70%) -150% 0 / 200% 100% no-repeat; pointer-events: none; }
+.m .btn:hover::after { animation: m-btn .6s var(--ease); }
+@keyframes m-btn { to { background-position: 150% 0; } }
+
+/* ---------- Revelação ao rolar ---------- */
+.m [data-r] { opacity: 0; translate: 0 28px; transition: opacity .8s var(--ease), translate .8s var(--ease); transition-delay: calc(var(--d, 0) * 1ms); }
+.m [data-r].in { opacity: 1; translate: 0 0; }
+/* Títulos: linha sobe atrás de máscara; itálico 120 ms depois */
+.m h2[data-t] { opacity: 1; translate: none; }
+.m h2[data-t] .ln { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; }
+.m h2[data-t] .ln > span { display: inline-block; translate: 0 105%; transition: translate .7s var(--ease); }
+.m h2[data-t] em .ln > span { transition-delay: .12s; }
+.m h2[data-t].in .ln > span { translate: 0 0; }
+/* Fotos das etapas revelam de baixo para cima */
+.m .step .step-ph { clip-path: inset(100% 0 0 0); transition: clip-path 1s var(--ease); transition-delay: calc(var(--d, 0) * 1ms); }
+.m .step.in .step-ph { clip-path: inset(0 0 0 0); }
+.step:hover .step-ph img { filter: grayscale(.4) contrast(1.1) brightness(.9); scale: 1.04; }
+/* Colagem do Sobre em camadas */
+.m .about-collage > * { opacity: 0; transition: opacity .8s var(--ease), translate .9s var(--ease); }
+.m .about-collage .col-block { translate: -40px 0; } .m .about-collage .col-a { translate: -24px 0; transition-delay: .15s; }
+.m .about-collage .col-b { translate: 0 -24px; transition-delay: .3s; } .m .about-collage .col-figure { translate: 0 30px; transition-delay: .45s; }
+.m .about-collage .photo-tag { transition-delay: .9s; }
+.m .about-collage.in > * { opacity: 1; translate: 0 0; }
+.m .about-collage.in .col-figure { translate: -50% 0; }
+@media (min-width: 901px) { .m .about-collage.in .col-figure { translate: 0 0; } }
+/* Linha do tempo desenhada */
+.m .timeline li { background: linear-gradient(var(--light-line), var(--light-line)) 0 100% / 0 1px no-repeat; border-bottom-color: transparent; transition: background-size .9s var(--ease); transition-delay: calc(var(--d, 0) * 1ms); }
+.m .timeline.in li { background-size: 100% 1px; }
+/* Estrelas acendem */
+.m .rev-score .stars-anim span { opacity: .15; transition: opacity .3s; transition-delay: calc(var(--d) * 1ms); }
+.m .rev-score.in .stars-anim span { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-dust, .hero-light { display: none; }
+}
