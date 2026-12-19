@@ -494,3 +494,21 @@ details[open] .pm::after { rotate: 0deg; }
 /* Regra anti-órfãs: nenhuma palavra sozinha na última linha */
 h1, h2, h3, h4, .eyebrow, .kicker, summary, figcaption, blockquote, .case-cap, .btn { text-wrap: balance; }
 p, li, dd, dt, label, small, .fine, .case-desc, .review p { text-wrap: pretty; }
+
+/* ===== Reforço de fundo e efeitos (ref) ===== */
+/* Consultório mais presente, luz quente nas prateleiras, traço claro translúcido */
+@media (min-width: 901px) {
+  .hero::before { background:
+      linear-gradient(to right, var(--grafite-950) 0, rgb(15 14 13 / .9) 30%, rgb(15 14 13 / .25) 56%, rgb(15 14 13 / .05) 100%),
+      linear-gradient(to top, var(--grafite-950) 0, transparent 34%),
+      radial-gradient(22% 30% at 78% 14%, rgb(240 196 130 / .28), transparent 70%),
+      radial-gradient(40% 55% at 66% 34%, rgb(196 150 92 / .22), transparent 70%),
+      url("../assets/img/hero-ambiente.webp") center / cover no-repeat; }
+  .hero::after { opacity: .32; background-image: url("../assets/img/swash-luz.svg"); }
+  .hero-photo { height: 100%; }
+  .hero-photo img { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%), linear-gradient(to top, transparent 0, #000 30%); mask-image: linear-gradient(to right, transparent 0, #000 14%), linear-gradient(to top, transparent 0, #000 30%); }
+}
+@media (max-width: 900px) { .hero::after { opacity: .28; background-image: url("../assets/img/swash-luz.svg"); } }
+/* Seções escuras contínuas, sem fio divisório */
+.process, .hairline, .contact, .reviews { border-top: 0; }
+.hero-photo img { filter: none; }
