@@ -629,3 +629,6 @@ p, li, dd, dt, label, small, .fine, .case-desc, .review p { text-wrap: pretty; }
 .hero-photo img[src*="hero-retrato-4"] { filter: none; object-fit: cover; object-position: 50% 12%;
   -webkit-mask-image: radial-gradient(75% 70% at 52% 40%, #000 55%, transparent 100%); mask-image: radial-gradient(75% 70% at 52% 40%, #000 55%, transparent 100%); }
 .hero-photo img[src*="hero-retrato-4"] { -webkit-mask-image: linear-gradient(to left, transparent 0, #000 38%), linear-gradient(to top, transparent 0, #000 28%), linear-gradient(to bottom, transparent 0, #000 14%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to left, transparent 0, #000 38%), linear-gradient(to top, transparent 0, #000 28%), linear-gradient(to bottom, transparent 0, #000 14%); mask-composite: intersect; }
+
+/* Foto 4 recortada: figura sobre o consultório, só a base dissolve (como na ref) */
+.hero-photo img[src*="hero-retrato-4-recorte"] { object-fit: contain; object-position: 50% 100%; -webkit-mask-image: linear-gradient(to top, transparent 0, #000 22%); mask-image: linear-gradient(to top, transparent 0, #000 22%); -webkit-mask-composite: source-over; mask-composite: add; filter: drop-shadow(0 30px 60px rgb(0 0 0 / .5)); }
