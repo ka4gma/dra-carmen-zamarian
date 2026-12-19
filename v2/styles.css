@@ -567,3 +567,4 @@ p, li, dd, dt, label, small, .fine, .case-desc, .review p { text-wrap: pretty; }
 @media (min-width: 1280px) { .hero-photo { translate: -6vw 0; } }
 @media (min-width: 901px) { .about-collage .col-figure { height: 100%; left: 10%; max-width: 80%; } }
 .about-collage .col-figure { filter: drop-shadow(44px 0 18px rgb(250 246 239 / .9)); }
+@media (min-width: 901px) { .hero-photo { height: 92%; } }
