@@ -137,3 +137,28 @@
   if (document.readyState === 'complete') go(); else addEventListener('load', go);
   setTimeout(done, 4500);
 })();
+
+/* FAQ: altura animada ao abrir/fechar */
+(() => {
+  if (!document.documentElement.classList.contains('m')) return;
+  document.querySelectorAll('.faq-list details').forEach((d) => {
+    const s = d.querySelector('summary'); let anim = null;
+    s.addEventListener('click', (e) => {
+      e.preventDefault(); if (anim) anim.cancel();
+      const from = d.offsetHeight;
+      if (d.open) {
+        d.classList.add('closing');
+        const to = s.offsetHeight + parseFloat(getComputedStyle(d).borderTopWidth) * 2;
+        anim = d.animate({ height: [from + 'px', to + 'px'] }, { duration: 380, easing: 'cubic-bezier(.16,1,.3,1)' });
+        anim.onfinish = () => { d.open = false; d.classList.remove('closing'); anim = null; };
+      } else {
+        d.open = true; d.classList.add('opening');
+        const to = d.offsetHeight;
+        requestAnimationFrame(() => d.classList.remove('opening'));
+        anim = d.animate({ height: [from + 'px', to + 'px'] }, { duration: 480, easing: 'cubic-bezier(.16,1,.3,1)' });
+        anim.onfinish = () => { anim = null; };
+      }
+      d.style.overflow = 'hidden'; anim.addEventListener('finish', () => (d.style.overflow = ''));
+    });
+  });
+})();
