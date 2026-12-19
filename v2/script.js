@@ -91,3 +91,18 @@ document.querySelector('.contact-card')?.addEventListener('submit', e => {
     if (i > 0 && t.slice(i + 1).length < 16) last.data = t.slice(0, i) + '\u00A0' + t.slice(i + 1) + last.data.slice(t.length);
   });
 })();
+
+/* Comparador antes/depois: arrastar, toque e setas; abre até o meio ao entrar na tela */
+document.querySelectorAll(".cmp").forEach((fig) => {
+  const r = fig.querySelector(".cmp-range"), pl = fig.querySelector(".pill-l"), pr = fig.querySelector(".pill-r");
+  let touched = false, t;
+  const set = (v) => { fig.style.setProperty("--cut", v + "%"); r.value = v; r.setAttribute("aria-valuetext", v + "% antes, " + (100 - v) + "% depois"); pl.style.opacity = v > 16 ? 1 : 0; pr.style.opacity = v < 84 ? 1 : 0; fig.classList.add("is-moving"); clearTimeout(t); t = setTimeout(() => fig.classList.remove("is-moving"), 260); };
+  r.addEventListener("input", () => { touched = true; set(+r.value); });
+  set(50);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  set(100);
+  const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); const s = performance.now();
+    const run = (n) => { if (touched) return; const k = Math.min(1, (n - s) / 1300); set(Math.round(100 - 50 * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(run); };
+    requestAnimationFrame(run); }, { threshold: .6 });
+  io.observe(fig);
+});
