@@ -565,3 +565,5 @@ p, li, dd, dt, label, small, .fine, .case-desc, .review p { text-wrap: pretty; }
 .about-eyebrow { font: 600 .6875rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--light-accent, #8a5a32); }
 @media (min-width: 901px) { .about-collage .col-figure { filter: drop-shadow(44px 0 18px rgb(250 246 239 / .9)); } }
 @media (min-width: 1280px) { .hero-photo { translate: -6vw 0; } }
+@media (min-width: 901px) { .about-collage .col-figure { height: 100%; left: 10%; max-width: 80%; } }
+.about-collage .col-figure { filter: drop-shadow(44px 0 18px rgb(250 246 239 / .9)); }
