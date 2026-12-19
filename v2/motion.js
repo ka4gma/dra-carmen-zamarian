@@ -141,6 +141,7 @@
 /* FAQ: altura animada ao abrir/fechar */
 (() => {
   if (!document.documentElement.classList.contains('m')) return;
+  const narrowFaq = matchMedia('(max-width: 900px)').matches;
   document.querySelectorAll('.faq-list details').forEach((d) => {
     const s = d.querySelector('summary'); let anim = null;
     s.addEventListener('click', (e) => {
@@ -152,11 +153,13 @@
         anim = d.animate({ height: [from + 'px', to + 'px'] }, { duration: 380, easing: 'cubic-bezier(.16,1,.3,1)' });
         anim.onfinish = () => { d.open = false; d.classList.remove('closing'); anim = null; };
       } else {
+        /* No celular, abre uma por vez: fecha a que estava aberta */
+        if (narrowFaq) d.parentElement.querySelectorAll('details[open]').forEach((o) => { if (o !== d) o.open = false; });
         d.open = true; d.classList.add('opening');
         const to = d.offsetHeight;
         requestAnimationFrame(() => d.classList.remove('opening'));
-        anim = d.animate({ height: [from + 'px', to + 'px'] }, { duration: 480, easing: 'cubic-bezier(.16,1,.3,1)' });
-        anim.onfinish = () => { anim = null; };
+        anim = d.animate({ height: [from + 'px', to + 'px'] }, { duration: narrowFaq ? 380 : 480, easing: 'cubic-bezier(.16,1,.3,1)' });
+        anim.onfinish = () => { anim = null; if (narrowFaq && d.getBoundingClientRect().top < 80) d.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
       }
       d.style.overflow = 'hidden'; anim.addEventListener('finish', () => (d.style.overflow = ''));
     });

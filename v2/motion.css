@@ -162,3 +162,12 @@
   .m .contact-card label.bad { animation-duration: .36s; }
   .contact-card label, .contact-card .btn { scroll-margin: 6rem 0 8rem; }
 }
+/* FAQ no celular: toque com resposta, resposta com recuo menor, sem hover */
+@media (max-width: 900px) {
+  .faq-list details p { margin-left: calc(1.4rem + 1.6rem); }
+  .faq-list summary { -webkit-tap-highlight-color: transparent; }
+  .m .faq-list summary:active { background: rgb(220 182 98 / .06); }
+  .m .faq-list details:active { scale: .992; }
+  .faq-list details { transition: scale .2s var(--ease), border-color .3s, background-color .3s; scroll-margin-top: 5.5rem; }
+}
+@media (hover: none) { .faq-list details:hover { border-color: var(--line); } .faq-list details[open]:hover { border-color: color-mix(in oklab, var(--accent) 60%, var(--line)); } }
