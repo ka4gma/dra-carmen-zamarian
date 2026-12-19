@@ -34,8 +34,8 @@ function headSVG(s) {
   if (s.j) bald.push(`<rect x="${40 - (6 + s.c * 12)}" y="${ft}" width="${12 + s.c * 24}" height="${50 - ft}"/>`);
   return `<svg viewBox="0 0 80 90" aria-hidden="true" focusable="false">
     <defs><clipPath id="h${s.n}"><ellipse cx="40" cy="46" rx="30" ry="38"/></clipPath></defs>
-    <ellipse cx="40" cy="46" rx="30" ry="38" fill="#5a3f2e"/>
-    <g clip-path="url(#h${s.n})" fill="#e4c8a8">${bald.join('')}</g>
+    <ellipse cx="40" cy="46" rx="30" ry="38" fill="#3a332c"/>
+    <g clip-path="url(#h${s.n})" fill="#d9c3a2">${bald.join('')}</g>
     <ellipse cx="40" cy="46" rx="30" ry="38" fill="none" stroke="currentColor" stroke-width="1"/>
     <path d="M36 6 L40 1 L44 6" fill="none" stroke="currentColor" stroke-width="1"/>
   </svg>`;
@@ -71,6 +71,7 @@ function select(i) {
   stageEl.textContent = `Norwood ${s.n}`;
   textEl.textContent = `${s.text} Envie seu resultado e agende uma avaliação para entender a causa e as opções para o seu caso.`;
 }
+
 // Formulário de estudo: envio desativado
 document.querySelector('.contact-card')?.addEventListener('submit', e => {
   e.preventDefault();

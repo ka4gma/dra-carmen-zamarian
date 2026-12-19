@@ -5,12 +5,12 @@
 - Briefing enviado via Google Form (script em `forms/criar-form.gs`); respostas ainda não recebidas.
 
 ## Versões
-- v1 (raiz `/`): editorial escuro cacau/caramelo, Cormorant + Manrope.
-- v2 (`/v2/`): LP no modelo da ref Dr. Fábio Pacheco (grafite/creme/champanhe, Instrument Serif itálico). Design system em `docs/DESIGN-SYSTEM-v2.md`. Conceito "A Linha" descartado pelo usuário.
+- v1 (editorial escuro cacau/caramelo) removida do repositório em 2026-12-19; continua no histórico do git.
+- v2 (agora na raiz `/`; `/v2/` redireciona): LP no modelo da ref Dr. Fábio Pacheco (grafite/creme/champanhe, Instrument Serif itálico). Design system em `docs/DESIGN-SYSTEM-v2.md`. Conceito "A Linha" descartado pelo usuário.
 - Botões nas duas: arredondados, sem relevo; rótulo rola no hover (da Dobra).
 
 ## Fase atual
-**APROVADO pelo usuário em 2026-12-19.** v2 (`/v2/`) é a definitiva, publicada no GitHub Pages, com motion completo (preloader CZ, reveals, FAQ, form, Sobre). Paleta v2 final: grafite, creme e dourado #dcb662. Doc na biblioteca: `designer zika/90 - Projetos/Dra Carmen Zamarian`.
+**APROVADO pelo usuário em 2026-12-19.** v2 é a definitiva, na raiz, publicada no GitHub Pages, com motion completo (preloader CZ, reveals, FAQ, form, Sobre). Paleta v2 final: grafite, creme e dourado #dcb662. Doc na biblioteca: `designer zika/90 - Projetos/Dra Carmen Zamarian`.
 
 ## Direção aprovada
 "B com o visual da ref": conteúdo "Ciência Sem Mito" (títulos-pergunta, quando procurar, mito ou verdade, teste da hairline Norwood) sobre visual editorial escuro quente.
